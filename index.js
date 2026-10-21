@@ -1,3 +1,6 @@
+let cpuScore = 0;
+let playerScore = 0;
+
 function getComputerChoice() {
   const choices = ["rock", "paper", "scissors"];
 
