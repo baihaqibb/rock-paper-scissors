@@ -4,4 +4,20 @@ function getComputerChoice() {
   return choices[Math.floor(Math.random() * 3)];
 }
 
-console.log(getComputerChoice());
+function getPlayerChoice() {
+  const validChoices = ["rock", "paper", "scissors"];
+  const input = window
+    .prompt(
+      `Enter a choice between "Rock", "Paper", or "Scissors":\n(invalid input will automatically return as Rock)`,
+    )
+    .trim()
+    .toLowerCase();
+
+  if (!validChoices.includes(input)) {
+    return "rock";
+  }
+
+  return input;
+}
+
+console.log(getPlayerChoice());
