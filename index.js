@@ -1,3 +1,6 @@
+const playerScoreDisplay = document.querySelector("#player");
+const cpuScoreDisplay = document.querySelector("#cpu");
+
 const rockBtn = document.querySelector("#rock");
 const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
@@ -55,6 +58,9 @@ function playRound(player, computer) {
       resultDisplay.textContent = `DRAW: both players choose ${player}`;
     }
   }
+
+  playerScoreDisplay.textContent = playerScore;
+  cpuScoreDisplay.textContent = cpuScore;
 }
 
 function getComputerChoice() {
