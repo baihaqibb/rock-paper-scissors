@@ -7,19 +7,20 @@ const scissorsBtn = document.querySelector("#scissors");
 
 const resultDisplay = document.querySelector(".result-display");
 
+let rounds = 0;
 let playerScore = 0;
 let cpuScore = 0;
 
 rockBtn.addEventListener("click", () => {
-  playRound("rock", getComputerChoice());
+  handleGame("rock");
 });
 
 paperBtn.addEventListener("click", () => {
-  playRound("paper", getComputerChoice());
+  handleGame("paper");
 });
 
 scissorsBtn.addEventListener("click", () => {
-  playRound("scissors", getComputerChoice());
+  handleGame("scissors");
 });
 
 function playRound(player, computer) {
@@ -58,9 +59,24 @@ function playRound(player, computer) {
       resultDisplay.textContent = `DRAW: both players choose ${player}`;
     }
   }
+  rounds++;
 
   playerScoreDisplay.textContent = playerScore;
   cpuScoreDisplay.textContent = cpuScore;
+}
+
+function handleGame(player) {
+  playRound(player, getComputerChoice());
+
+  if (rounds === 5) {
+    if (playerScore > cpuScore) {
+      window.alert("YOU WIN, CONGRATS\nyou can continue playing.");
+    } else if (playerScore < cpuScore) {
+      window.alert("you lose lol loser\nyou can continue playing.");
+    } else {
+      window.alert("draw. booring\nyou can continue playing.");
+    }
+  }
 }
 
 function getComputerChoice() {
