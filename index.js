@@ -2,19 +2,34 @@ const rockBtn = document.querySelector("#rock");
 const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 
-function playGame() {
-  let cpuScore = 0;
-  let playerScore = 0;
+let playerScore = 0;
+let cpuScore = 0;
 
-  for (i = 0; i < 5; i++) {
-    const player = getPlayerChoice();
-    const computer = getComputerChoice();
+rockBtn.addEventListener("click", () => {
+  playRound("rock", getComputerChoice());
+});
 
-    playRound(player, computer);
-  }
+paperBtn.addEventListener("click", () => {
+  playRound("paper", getComputerChoice());
+});
 
-  return `FINAL SCORES:\nPLAYER: ${playerScore}\nCOMPUTER: ${cpuScore}`;
-}
+scissorsBtn.addEventListener("click", () => {
+  playRound("scissors", getComputerChoice());
+});
+
+// function playGame() {
+//   let cpuScore = 0;
+//   let playerScore = 0;
+
+//   for (i = 0; i < 5; i++) {
+//     const player = getPlayerChoice();
+//     const computer = getComputerChoice();
+
+//     playRound(player, computer);
+//   }
+
+//   return `FINAL SCORES:\nPLAYER: ${playerScore}\nCOMPUTER: ${cpuScore}`;
+// }
 
 function playRound(player, computer) {
   player = player.trim().toLowerCase();
@@ -72,5 +87,3 @@ function getComputerChoice() {
 
   return choices[Math.floor(Math.random() * 3)];
 }
-
-console.log(playGame());
